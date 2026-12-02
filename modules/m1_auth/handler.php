@@ -1,5 +1,6 @@
+// name of student:zainab mohamed saeed id:202307226
 <?php
-
+//enable strict type to check 
 declare(strict_types=1);
 
 /**
@@ -11,11 +12,12 @@ declare(strict_types=1);
  * per contracts/auth.md using db() and src/http.php helpers.
 
  */
-
+// this to get remaining API routes after 
+//  api/auth/register -} /register 
 $rest = $GLOBALS['__route']['rest'] ?? '';
-
+// get the http  Rquest method (GET, POST, PUT, DELETE)
 $method = http_method();
-
+//get the database connection with PDO object
 $pdo = db();
 
 /* =========================
@@ -23,9 +25,9 @@ $pdo = db();
    1. REGISTER (POST /api/auth/register)
 
 ========================= */
-
+// check  if reguest is for register and method is POST
 if ($rest === '/register' && $method === 'POST') {
-
+// read the JSON body of the request that sent by user
     $body = json_body();
 
     $fields = [];
@@ -301,4 +303,4 @@ if ($rest === '/me' && $method === 'GET') {
 ========================= */
 
 send_error(404, 'NOT_FOUND');
- 
+ // the end
